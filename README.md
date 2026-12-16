@@ -61,3 +61,29 @@ yatra_django/
 ├── travel/                 # Core app (models, views, URLs, admin, migrations)
 ├── templates/              # HTML templates (index, login, register, forgot_pass, booking)
 └── static/                 # style.css and script.js
+
+🚀 Installation & Setup
+Prerequisites
+Python 3.10+ installed
+Oracle Database XE running locally (localhost:1521/XEPDB1 with a yatra database user configured in yatra/settings.py), or switch DATABASES in yatra/settings.py to Django's default SQLite backend for quick local testing.
+Step-by-Step Guide
+Clone the repository and navigate to the project folder:
+git clone [https://github.com/](https://github.com/)<your-username>/<your-repo-name>.git
+cd <your-repo-name>
+Create and activate a virtual environment:
+python -m venv venv
+Windows:
+venv\Scripts\activate
+macOS / Linux:
+source venv/bin/activate
+Install dependencies:
+pip install -r requirements.txt
+Apply database migrations:
+python manage.py migrate
+(Optional) Create an admin superuser:
+python manage.py createsuperuser
+Start the development server:
+python manage.py runserver
+Open the application in your browser:
+Main Website: http://127.0.0.1:8000/
+Admin Panel: http://127.0.0.1:8000/admin/
