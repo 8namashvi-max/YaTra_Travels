@@ -1,0 +1,245 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip - YaTra</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar-custom">
+        <div class="logo">Ya<span>Tra</span></div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/#destinations">Destinations</a></li>
+            <li><a href="/login/">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Booking Form -->
+
+    <div class="booking-container">
+
+        <div class="booking-box">
+
+            <h2>Book Your Trip</h2>
+
+            <form id="bookingForm">
+
+    <label>Destination</label>
+    <input type="text" id="destination" readonly>
+
+    <label>Price</label>
+    <input type="text" id="price" readonly>
+
+    <label>Full Name</label>
+    <input type="text" id="fullname" required>
+
+    <label>Email</label>
+    <input type="email" id="bookingEmail" required>
+
+    <label>Phone Number</label>
+    <input type="tel" id="bookingPhone" required>
+
+    <label>Current City</label>
+    <input type="text" id="currentCity" required>
+
+    <label>State</label>
+    <input type="text" id="state" required>
+
+    <label>Travel Date</label>
+    <input type="date" id="travelDate" required>
+
+    <label>Return Date</label>
+    <input type="date" id="returnDate" required>
+
+    <label>Adults</label>
+    <input type="number" id="adults" min="1" value="1">
+
+    <label>Children</label>
+    <input type="number" id="children" min="0" value="0">
+
+    <label>Hotel Type</label>
+
+    <select id="hotelType">
+        <option value="Budget">Budget</option>
+        <option value="Standard">Standard</option>
+        <option value="Luxury">Luxury</option>
+    </select>
+
+    <label>Transport</label>
+
+    <select id="transport">
+        <option value="Flight">Flight</option>
+        <option value="Train">Train</option>
+        <option value="Bus">Bus</option>
+    </select>
+
+    <label>Special Request</label>
+
+    <textarea
+        id="specialRequest"
+        rows="4"
+        placeholder="Any special requirements..."></textarea>
+
+    <button type="submit" class="confirm-btn">
+        Confirm Booking
+    </button>
+
+</form>
+
+        </div>
+
+    </div>
+
+    <!-- Success Popup -->
+
+    <div id="successPopup" class="success-popup">
+
+        <div class="success-box">
+
+            <h2>🎉 Booking Successful!</h2>
+
+            <p>
+                Thank you for choosing <b>YaTra Travels</b>.
+            </p>
+
+            <p id="tripInfo"></p>
+
+            <button onclick="goHome()">
+                Back to Home
+            </button>
+
+        </div>
+
+    </div>
+
+<script>
+
+function getCsrf() {
+    const m = document.cookie.match(/(?:^|; )csrftoken=([^;]*)/);
+    return m ? decodeURIComponent(m[1]) : "";
+}
+
+const destination = localStorage.getItem("destination");
+const price = localStorage.getItem("price");
+
+document.getElementById("destination").value = destination || "";
+document.getElementById("price").value = "$" + (price || "0");
+
+
+const bookingForm = document.getElementById("bookingForm");
+
+
+bookingForm.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const userId = localStorage.getItem("user_id");
+
+    if (!userId) {
+        alert("Please login before booking a trip.");
+        window.location.href = "/login/";
+        return;
+    }
+
+
+    const bookingData = {
+
+        user_id: parseInt(userId),
+
+        destination: destination,
+
+        price: parseFloat(price),
+
+        fullname: document.getElementById("fullname").value.trim(),
+
+        email: document.getElementById("bookingEmail").value.trim(),
+
+        phone: document.getElementById("bookingPhone").value.trim(),
+
+        current_city: document.getElementById("currentCity").value.trim(),
+
+        state: document.getElementById("state").value.trim(),
+
+        travel_date: document.getElementById("travelDate").value,
+
+        return_date: document.getElementById("returnDate").value,
+
+        adults: parseInt(document.getElementById("adults").value),
+
+        children: parseInt(document.getElementById("children").value),
+
+        hotel_type: document.getElementById("hotelType").value,
+
+        transport: document.getElementById("transport").value,
+
+        special_request:
+            document.getElementById("specialRequest").value.trim()
+    };
+
+
+    try {
+
+        const response = await fetch(
+            "/api/bookings",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": getCsrf()
+                },
+
+                body: JSON.stringify(bookingData)
+            }
+        );
+
+
+        const data = await response.json();
+
+
+        if (response.ok) {
+
+            document.querySelector(".booking-container").style.display = "none";
+
+            document.getElementById("successPopup").style.display = "flex";
+
+            document.getElementById("tripInfo").innerHTML =
+                "<b>Destination:</b> " + data.destination +
+                "<br><b>Price:</b> $" + data.price +
+                "<br><b>Booking ID:</b> " + data.booking_id;
+
+        } else {
+
+            alert(data.detail || "Booking failed.");
+
+        }
+
+    } catch (error) {
+
+        console.error("Booking error:", error);
+
+        alert(
+            "Could not connect to the server. Please make sure the Django server is running."
+        );
+
+    }
+
+});
+
+
+function goHome() {
+
+    window.location.href = "/";
+
+}
+
+</script>
+
+</body>
+</html>
