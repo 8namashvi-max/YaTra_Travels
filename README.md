@@ -68,8 +68,8 @@ Python 3.10+ installed
 Oracle Database XE running locally (localhost:1521/XEPDB1 with a yatra database user configured in yatra/settings.py), or switch DATABASES in yatra/settings.py to Django's default SQLite backend for quick local testing.
 Step-by-Step Guide
 Clone the repository and navigate to the project folder:
-git clone [https://github.com/](https://github.com/)<your-username>/<your-repo-name>.git
-cd <your-repo-name>
+git clone https://github.com/<8namashvi-max>/YaTra_Travels.git
+cd YaTra_Travels
 Create and activate a virtual environment:
 python -m venv venv
 Windows:
