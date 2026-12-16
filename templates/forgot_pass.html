@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password - YaTra Travels</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">Ya<span>Tra</span></div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/#destinations">Destinations</a></li>
+            <li><a href="/#why-us">Why Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Forgot Password -->
+
+    <div class="login-wrapper">
+
+        <div class="login-box">
+
+            <h2>Forgot Password</h2>
+
+            <p class="sub">
+                Enter your registered email address.
+            </p>
+
+            <form id="forgotForm">
+
+                <div class="form-group">
+
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        id="resetEmail"
+                        placeholder="Enter your email"
+                        required>
+
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Send Reset Link
+                </button>
+
+                <p class="form-msg" id="resetMessage"></p>
+
+            </form>
+
+            <p class="form-footer">
+                Remember your password?
+                <a href="/login/">Login</a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="{% static 'script.js' %}"></script>
+
+</body>
+</html>

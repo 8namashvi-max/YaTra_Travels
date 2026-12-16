@@ -1,0 +1,220 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - YaTra Travels</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Your existing CSS -->
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+
+        <div class="container-fluid">
+
+            <div class="logo">
+                Ya<span>Tra</span>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="nav-links navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#destinations">
+                            Destinations
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#why-us">
+                            Why Us
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Login Form -->
+
+    <div class="login-wrapper d-flex justify-content-center align-items-center min-vh-100">
+
+        <div class="login-box card shadow-lg border-0 p-4"
+             style="max-width: 450px; width: 100%;">
+
+            <div class="card-body">
+
+                <h2 class="text-center mb-2">
+                    Welcome Back
+                </h2>
+
+                <p class="sub text-center text-muted mb-4">
+                    Login to plan your next trip
+                </p>
+
+
+                <form id="loginForm">
+
+
+                    <!-- Email -->
+
+                    <div class="form-group mb-3">
+
+                        <label for="email" class="form-label">
+                            Email ID
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            class="form-control"
+                            placeholder="Enter your Email ID"
+                            required>
+
+                    </div>
+
+
+                    <!-- Username -->
+
+                    <div class="form-group mb-3">
+
+                        <label for="username" class="form-label">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            class="form-control"
+                            placeholder="Enter your username"
+                            required>
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="form-group mb-2">
+
+                        <label for="password" class="form-label">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            class="form-control"
+                            placeholder="Enter your password"
+                            required>
+
+                    </div>
+
+
+                    <!-- Forgot Password -->
+
+                    <div class="text-end mb-3">
+
+                        <a
+                            href="/forgot-password/"
+                            class="forgot text-decoration-none">
+
+                            Forgot password?
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Login Button -->
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100 py-2">
+
+                        Login
+
+                    </button>
+
+
+                    <!-- Message -->
+
+                    <p
+                        class="form-msg text-center mt-3"
+                        id="formMsg">
+                    </p>
+
+
+                </form>
+
+
+                <!-- Register -->
+
+                <p class="form-footer text-center mt-4 mb-0">
+
+                    Don't have an account?
+
+                    <a
+                        href="/register/"
+                        class="text-decoration-none">
+
+                        Sign up
+
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Bootstrap JavaScript -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- Your existing JavaScript -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="{% static 'script.js' %}"></script>
+
+</body>
+
+</html>
