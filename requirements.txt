@@ -1,0 +1,3 @@
+Django>=5.0,<6
+# Only needed if you switch the database to Oracle (see settings.py):
+# oracledb
